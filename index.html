@@ -302,6 +302,23 @@ main>[hidden]{display:none!important}
   #about .profile-links{margin-top:-.25rem}
 }
 #about .about-updated{border:0;padding:0;margin:1.05rem 0 0;color:var(--muted);font-size:.83rem}
+
+/* Publication filters: totals on category labels, current results alongside search. */
+#publications .pub-controls{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:1.45rem}
+#publications .pub-types{border-bottom:1px solid var(--line);gap:0 clamp(.75rem,2.2vw,1.8rem);align-items:stretch}
+#publications .pub-types button{display:inline-flex;align-items:center;gap:.44rem;padding:.52rem .12rem .65rem;margin-bottom:-1px;font-size:.98rem;font-weight:700}
+#publications .pub-badge{display:inline-flex;min-width:1.48rem;box-sizing:border-box;justify-content:center;align-items:center;border-radius:999px;background:#e7e9ed;color:#414853;padding:.14rem .38rem;font-size:.74rem;line-height:1.2;font-variant-numeric:tabular-nums}
+#publications .pub-types button[aria-pressed=true] .pub-badge{background:var(--blue);color:white}
+#publications .pub-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(6.6rem,10rem) auto;align-items:end;gap:1rem;width:100%}
+#publications .pub-fields label{gap:.35rem;min-width:0}
+#publications .pub-fields input,#publications .pub-fields select{box-sizing:border-box;width:100%;max-width:none;min-height:2.5rem;border-bottom-color:var(--line);padding:.42rem .12rem}
+#publications .pub-count{margin:0 0 .22rem;color:var(--blue);font-size:clamp(1rem,2vw,1.22rem);font-weight:700;white-space:nowrap;justify-self:end}
+@media(max-width:560px){
+ #publications .pub-controls{gap:1rem}
+ #publications .pub-fields{grid-template-columns:minmax(0,1fr) auto;gap:.7rem 1rem}
+ #publications .pub-fields label:first-child{grid-column:1/-1}
+ #publications .pub-types button{font-size:.9rem}
+}
 </style>
 </head>
 <body><div class="wrap" id="top">
@@ -336,19 +353,20 @@ main>[hidden]{display:none!important}
 </div>
 <footer class="about-updated">Last updated: <time datetime="2026-12-16">2026-12-16</time></footer>
 </section>
-<section class="band" id="publications"><div class="pub-heading"><h2>Publications</h2><span class="pub-total">16 publications</span></div><div class="pub-controls" hidden aria-label="Publication filters">
+<section class="band" id="publications"><div class="pub-heading"><h2>Publications</h2></div><div class="pub-controls" hidden aria-label="Publication filters">
 <div class="pub-types" role="group" aria-label="Publication type">
-<button type="button" data-type="all" aria-pressed="true">All</button>
-<button type="button" data-type="journal" aria-pressed="false">Journals</button>
-<button type="button" data-type="conference" aria-pressed="false">Proceedings</button>
-<button type="button" data-type="report" aria-pressed="false">Technical Reports</button>
+<button type="button" data-type="all" aria-pressed="true">All <span class="pub-badge"></span></button>
+<button type="button" data-type="journal" aria-pressed="false">Journals <span class="pub-badge"></span></button>
+<button type="button" data-type="conference" aria-pressed="false">Proceedings <span class="pub-badge"></span></button>
+<button type="button" data-type="report" aria-pressed="false">Technical Reports <span class="pub-badge"></span></button>
 </div>
 <div class="pub-fields">
 <label><span>Search</span><input type="search" id="pub-search" placeholder="Title, author, venue"></label>
 <label><span>Year</span><select id="pub-year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2022</option><option>2021</option><option value="Accepted">Accepted</option></select></label>
+<p class="pub-count" id="pub-count" role="status" aria-atomic="true"></p>
 </div>
 </div>
-<p class="pub-count" id="pub-count" role="status" hidden></p><div id="pub-all-years" hidden></div>
+<div id="pub-all-years" hidden></div>
 <div class="pub-group-block" data-group="journal"><h3 class="pub-group">Journal articles</h3>
 <div class="pub-year-group" data-year-group="Accepted"><h4 class="pub-year-heading">Accepted</h4><ul class="papers">
 <li data-year="Accepted"><div><div class="paper-title"><strong>Using multi-agent LLMs and anchor examples for multilingual automated scoring</strong></div><span class="byline"><strong>Jung, J. Y.</strong></span><br><span class="detail-venue">Journal of Korean Association for Educational Information and Media</span></div></li>
@@ -433,6 +451,9 @@ main>[hidden]{display:none!important}
  const rows=groups.flatMap(group=>[...group.querySelectorAll('li')].map(row=>({
   group,row,home:row.parentElement,text:(row.dataset.year+' '+row.textContent).toLowerCase(),year:row.dataset.year
  })));
+ for(const b of buttons){
+  b.querySelector('.pub-badge').textContent=String(b.dataset.type==='all'?rows.length:rows.filter(x=>x.group.dataset.group===b.dataset.type).length);
+ }
  const order=[...new Set(rows.map(x=>x.year))].sort((a,b)=>a==='Accepted'?-1:b==='Accepted'?1:Number(b)-Number(a));
  const slots=new Map(order.map(label=>{
   const block=document.createElement('div'), heading=document.createElement('h4'), list=document.createElement('ul');
@@ -454,8 +475,7 @@ main>[hidden]{display:none!important}
   for(const block of [...categoryYears,...[...slots.values()].map(x=>x.block)])block.hidden=![...block.querySelectorAll('li')].some(row=>!row.hidden);
   for(const g of groups)g.hidden=isAll||!rows.some(x=>x.group===g&&!x.row.hidden);
   allYears.hidden=!isAll||!shown;
-  count.hidden=shown===rows.length;
-  count.textContent=shown ? 'Showing '+shown+' of '+rows.length+' publications' : 'No publications match these filters.';
+  count.textContent=shown+(shown===1?' publication':' publications');
  }
  for(const b of buttons)b.addEventListener('click',()=>{
   active=b.dataset.type;
