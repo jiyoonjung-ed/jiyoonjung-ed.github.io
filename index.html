@@ -321,12 +321,12 @@ main>[hidden]{display:none!important}
 }
 /* Show the full original event portrait without cropping. */
 #about .portrait-frame{display:flex;align-items:flex-start;min-height:0;overflow:visible;border-radius:0}
-#about .portrait-frame .portrait{position:static;inset:auto;width:100%;height:auto;object-fit:contain;clip-path:none;transform:none;border-radius:0}
+#about .portrait-frame .portrait{position:static;inset:auto;width:100%;height:auto;object-fit:contain;clip-path:none;transform:none;border-radius:6px}
 @media(max-width:600px){#about .portrait-frame .portrait{max-width:8rem}}
 @media(min-width:601px){
   #about .profile-top{--profile-gap:clamp(2rem,5.5vw,3.5rem);column-gap:var(--profile-gap)}
   #about .portrait-frame{position:relative;align-self:stretch}
-  #about .portrait-frame .portrait{position:absolute;inset:0 auto auto 0;width:auto;height:100%;max-width:calc(100% + var(--profile-gap) - 1rem);object-fit:contain;object-position:left top}
+  #about .portrait-frame .portrait{position:absolute;inset:5px auto auto 0;width:auto;height:calc(100% - 12px);max-width:calc(100% + var(--profile-gap) - 1rem);object-fit:contain;object-position:left top}
 }
 
     main { -webkit-user-select: none; user-select: none; }
