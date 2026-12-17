@@ -323,7 +323,10 @@ main>[hidden]{display:none!important}
 #about .portrait-frame{display:flex;align-items:center;min-height:0;overflow:visible;border-radius:0}
 #about .portrait-frame .portrait{position:static;inset:auto;width:100%;height:auto;object-fit:contain;clip-path:none;transform:none;border-radius:0}
 @media(max-width:600px){#about .portrait-frame .portrait{max-width:8rem}}
-</style>
+
+    main { -webkit-user-select: none; user-select: none; }
+    main :is(input, textarea, select, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; }
+  </style>
 </head>
 <body><div class="wrap" id="top">
 <header class="top"><a href="#about">Ji Yoon Jung <span class="name-ko" lang="ko">정지윤</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#publications">Publications</a><a href="#conference">Conference</a><a href="#service">Service</a><a href="ji-yoon-jung-cv.pdf" data-private-cv target="_blank" rel="noopener">CV</a></nav></header>
