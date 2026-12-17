@@ -352,11 +352,13 @@ main>[hidden]{display:none!important}
 #about .profile-history h2{margin-bottom:.85rem}
 #about .profile-history .profile-list{display:grid;row-gap:.75rem}
 #about .profile-history .profile-list li{margin:0}
-#about .degree-field,#about .advisor{color:#30343b}
+#about .degree-field,#about .advisor,#about .employment-place{color:#30343b}
 @media(max-width:680px){#about .profile-history{row-gap:1.35rem}}
 
 #about .advisor a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 #about .advisor a:is(:hover,:focus-visible){color:var(--blue)}
+
+#about .profile-history .profile-list li > div{display:grid;row-gap:.32rem;min-width:0}
 </style>
 </head>
 <body><div class="wrap" id="top">
@@ -379,15 +381,15 @@ main>[hidden]{display:none!important}
 <div class="profile-history">
 <section aria-labelledby="education-title"><h2 id="education-title">Education</h2>
 <ul class="profile-list">
-<li><span>2024</span><div><strong>Ph.D., Boston College</strong><br><span class="degree-field">Measurement, Evaluation, Statistics, and Assessment</span><br><span class="advisor">Advisor: <a href="https://www.bc.edu/bc-web/schools/lynch-school/faculty-research/faculty-directory/mattias-von-davier.html">Matthias von Davier</a></span></div></li>
-<li><span>2019</span><div><strong>M.S.Ed., Purdue University</strong><br><span class="degree-field">Educational Psychology and Research Methodology</span><br><span class="advisor">Advisor: <a href="https://education.purdue.edu/about/directory/anne-traynor/">Anne Traynor</a></span></div></li>
-<li><span>2015</span><div><strong>B.A., Yonsei University</strong><br><span class="degree-field">Education and English Language and Literature</span><br><span class="advisor">Secondary School Teacher Certificate (English)</span></div></li>
+<li><span>2024</span><div><strong>Ph.D., Boston College</strong><span class="degree-field">Measurement, Evaluation, Statistics, and Assessment</span><span class="advisor">Advisor: <a href="https://www.bc.edu/bc-web/schools/lynch-school/faculty-research/faculty-directory/mattias-von-davier.html">Matthias von Davier</a></span></div></li>
+<li><span>2019</span><div><strong>M.S.Ed., Purdue University</strong><span class="degree-field">Educational Psychology and Research Methodology</span><span class="advisor">Advisor: <a href="https://education.purdue.edu/about/directory/anne-traynor/">Anne Traynor</a></span></div></li>
+<li><span>2015</span><div><strong>B.A., Yonsei University</strong><span class="degree-field">Education and English Language and Literature</span><span class="advisor">Secondary School Teacher Certificate (English)</span></div></li>
 </ul></section>
 <section aria-labelledby="employment-title"><h2 id="employment-title">Employment</h2>
 <ul class="profile-list">
-<li><span>2024-</span><div><strong>Senior Research Specialist, Automated Scoring</strong><br>TIMSS&amp;PIRLS International Study Center at Boston College</div></li>
-<li><span>2025–2026</span><div><strong>NLP Course Design Assistant</strong><br>Boston College</div></li>
-<li><span>2024</span><div><strong>Instructor, Statistics for Applied Psychology</strong><br>Boston College</div></li>
+<li><span>2024-</span><div><strong>Senior Research Specialist, Automated Scoring</strong><span class="employment-place">TIMSS&amp;PIRLS International Study Center at Boston College</span></div></li>
+<li><span>2025–2026</span><div><strong>NLP Course Design Assistant</strong><span class="employment-place">Boston College</span></div></li>
+<li><span>2024</span><div><strong>Instructor, Statistics for Applied Psychology</strong><span class="employment-place">Boston College</span></div></li>
 </ul></section>
 </div>
 <footer class="about-updated">Last updated: <time datetime="2026-12-16">2026-12-16</time></footer>
