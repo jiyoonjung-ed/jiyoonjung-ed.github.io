@@ -334,6 +334,14 @@ main>[hidden]{display:none!important}
 
 #conference .conf-byline{font-size:.93rem;color:var(--muted);line-height:1.4;margin:.2rem 0 .1rem}
 #conference .conf-byline strong{color:var(--ink)}
+
+  .top nav a{position:relative;border-bottom-color:transparent!important}
+  .top nav a[aria-current="page"]::after,
+  .top nav a[data-private-cv]:is(:active,:focus)::after{
+    content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);
+    width:22px;height:3px;border-radius:2px;background:var(--blue);pointer-events:none
+  }
+  .top nav:has(a[data-private-cv]:focus) a[aria-current="page"]::after{content:none}
 </style>
 </head>
 <body><div class="wrap" id="top">
